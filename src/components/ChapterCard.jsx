@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
-import { chapterImage, fill } from "../lib/content.js";
-import KenBurns from "./KenBurns.jsx";
+import { fill } from "../lib/content.js";
+import ChapterScene from "./ChapterScene.jsx";
 import QuoteBlock from "./QuoteBlock.jsx";
 import { IconBookmark, IconNext } from "./Icons.jsx";
 
@@ -9,7 +9,6 @@ export default function ChapterCard({ data, book, chapter, saved, onToggleSave, 
   const [paused, setPaused] = useState(false);
   const touchX = useRef(null);
   const total = chapter.scenes.length;
-  const image = chapterImage(data, book.slug, chapter.number);
   const label = fill(data.ui.card.chapterLabelFormat, {
     BOOK: book.name.toUpperCase(),
     n: chapter.number,
@@ -52,7 +51,16 @@ export default function ChapterCard({ data, book, chapter, saved, onToggleSave, 
     <article className="chapter-card">
       <div className="card-layout">
         <div className="card-art-wrap" onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}>
-          <KenBurns src={image} alt={chapter.title} eager sceneIndex={scene} className="card-art" />
+          <ChapterScene
+            data={data}
+            slug={book.slug}
+            number={chapter.number}
+            alt={chapter.title}
+            eager
+            kenBurns
+            sceneIndex={scene}
+            className="card-art"
+          />
           <div className="card-art-caption">
             <span>{fill(data.ui.card.sceneLabelFormat, { n: scene + 1, total })}</span>
           </div>

@@ -61,7 +61,7 @@ export async function loadLocale(locale = ACTIVE_LOCALE) {
   if (!files) {
     throw new Error(`Locale ${locale} is not available`);
   }
-  const [content, artMap] = await Promise.all([
+  const [content, artMap, animations] = await Promise.all([
     fetch(files.content).then((res) => {
       if (!res.ok) throw new Error("Could not load cards");
       return res.json();
@@ -70,14 +70,39 @@ export async function loadLocale(locale = ACTIVE_LOCALE) {
       if (!res.ok) throw new Error("Could not load artwork map");
       return res.json();
     }),
+    fetch("/animations/index.json")
+      .then((res) => (res.ok ? res.json() : { chapters: [] }))
+      .catch(() => ({ chapters: [] })),
   ]);
-  return indexContent(content, artMap);
+  return { ...indexContent(content, artMap), animations: indexAnimations(animations) };
+}
+
+function animationUrl(path) {
+  if (!path) return "";
+  if (path.startsWith("/") || path.startsWith("http")) return path;
+  return `/animations/${path.replace(/^animations\//, "")}`;
+}
+
+function indexAnimations(index) {
+  const byKey = {};
+  for (const entry of index?.chapters || []) {
+    if (!entry?.bookSlug || entry.chapter == null || !entry.video) continue;
+    byKey[chapterKey(entry.bookSlug, entry.chapter)] = {
+      video: animationUrl(entry.video),
+      poster: animationUrl(entry.poster),
+    };
+  }
+  return byKey;
 }
 
 export function chapterImage(data, slug, number) {
   const entry = data.artMap.chapters[chapterKey(slug, number)];
   if (entry?.image) return artUrl(entry.image);
   return artUrl(data.artMap.bookCovers[slug]);
+}
+
+export function chapterAnimation(data, slug, number) {
+  return data.animations?.[chapterKey(slug, number)] || null;
 }
 
 export function bookCover(data, slug) {

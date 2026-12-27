@@ -1,5 +1,6 @@
 import { useMemo, useState } from "react";
-import { chapterImage, searchCards } from "../lib/content.js";
+import { searchCards } from "../lib/content.js";
+import ChapterScene from "../components/ChapterScene.jsx";
 import { IconSearch } from "../components/Icons.jsx";
 
 export default function Search({ data, navigate }) {
@@ -30,7 +31,7 @@ export default function Search({ data, navigate }) {
             className="saved-card"
             onClick={() => navigate(`/card/${result.slug}/${result.number}`)}
           >
-            <img src={chapterImage(data, result.slug, result.number)} alt="" loading="lazy" decoding="async" />
+            <ChapterScene data={data} slug={result.slug} number={result.number} alt="" />
             <span>
               <em>
                 {result.bookName} {result.number}

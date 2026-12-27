@@ -1,5 +1,6 @@
-import { bookCover, chapterImage, chapterKey, fill } from "../lib/content.js";
+import { bookCover, chapterKey, fill } from "../lib/content.js";
 import { bookReadCount } from "../lib/storage.js";
+import ChapterScene from "../components/ChapterScene.jsx";
 import KenBurns from "../components/KenBurns.jsx";
 import ProgressBar from "../components/ProgressBar.jsx";
 
@@ -31,7 +32,7 @@ export default function Book({ data, state, slug, navigate }) {
           return (
             <li key={chapter.number}>
               <button type="button" className={`chapter-row ${read ? "is-read" : ""}`} onClick={() => navigate(`/card/${slug}/${chapter.number}`)}>
-                <img src={chapterImage(data, slug, chapter.number)} alt="" loading="lazy" decoding="async" />
+                <ChapterScene data={data} slug={slug} number={chapter.number} alt="" />
                 <span className="chapter-num">{chapter.number}</span>
                 <span className="chapter-title">{chapter.title}</span>
               </button>

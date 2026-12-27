@@ -1,4 +1,4 @@
-import { chapterImage } from "../lib/content.js";
+import ChapterScene from "../components/ChapterScene.jsx";
 
 export default function Saved({ data, state, navigate }) {
   const cards = state.saved
@@ -30,7 +30,7 @@ export default function Saved({ data, state, navigate }) {
               className="saved-card"
               onClick={() => navigate(`/card/${card.slug}/${card.number}`)}
             >
-              <img src={chapterImage(data, card.slug, card.number)} alt="" loading="lazy" decoding="async" />
+              <ChapterScene data={data} slug={card.slug} number={card.number} alt="" />
               <span>
                 <em>
                   {card.book.name} {card.number}
